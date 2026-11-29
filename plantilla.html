@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tauler · step-quiz</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#fafafa;color:#111}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:0 0 12px}
+h2{font-size:1rem;margin:24px 0 8px}
+.filtres{display:flex;flex-wrap:wrap;gap:8px}
+input,select{font:inherit;padding:8px;border:1px solid #888;border-radius:6px;background:#fff}
+input{flex:1 1 200px}
+.graella{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.repo{background:#fff;border:1px solid #ccc;border-radius:10px;padding:12px}
+.repo b{font-size:1.05rem}
+.repo p{margin:4px 0 10px;font-size:.9rem;color:#444}
+.priv{font-size:.75rem;border:1px solid #999;border-radius:9px;padding:0 6px;margin-left:6px}
+a{display:inline-block;padding:6px 12px;margin-right:6px;border:1px solid #888;border-radius:6px;color:#111;text-decoration:none;font-size:.9rem}
+a:hover,a:focus-visible{background:#e6e6e6;border-color:#000}
+</style>
+</head>
+<body>
+<main>
+<h1>step-quiz <small id="compta"></small></h1>
+<div class="filtres">
+<input id="q" type="search" placeholder="Cerca per nom o descripció" aria-label="Cerca">
+<select id="cat" aria-label="Categoria"><option value="">Totes les categories</option></select>
+<select id="vis" aria-label="Visibilitat"><option value="">Públics i privats</option><option value="0">Públics</option><option value="1">Privats</option></select>
+</div>
+<div id="llista"></div>
+</main>
+<script>
+const D = __DADES__;
+const $ = id => document.getElementById(id);
+const net = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+function el(tag, text, cls) { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
+function enllac(text, url) { const a = el("a", text); a.href = url; a.target = "_blank"; a.rel = "noopener"; return a; }
+for (const [k, v] of Object.entries(D.categories)) $("cat").add(new Option(v, k));
+function pinta() {
+  const q = net($("q").value), c = $("cat").value, v = $("vis").value;
+  const sel = D.repos.filter(r => net(r.nom + " " + r.desc).includes(q) && (!c || r.cat === c) && (v === "" || r.privat === (v === "1")));
+  $("compta").textContent = `${sel.length} / ${D.repos.length}`;
+  $("llista").replaceChildren();
+  for (const [k, v2] of Object.entries(D.categories)) {
+    const g = sel.filter(r => r.cat === k);
+    if (!g.length) continue;
+    const box = el("div", "", "graella");
+    for (const r of g) {
+      const d = el("div", "", "repo"), p = el("p", r.desc);
+      d.append(el("b", r.nom));
+      if (r.privat) d.append(el("span", "privat", "priv"));
+      d.append(p);
+      if (r.web) d.append(enllac("Web", r.web));
+      d.append(enllac("Codi", r.codi));
+      box.append(d);
+    }
+    $("llista").append(el("h2", `${v2} (${g.length})`), box);
+  }
+}
+for (const id of ["q", "cat", "vis"]) $(id).addEventListener("input", pinta);
+pinta();
+</script>
+</body>
+</html>
