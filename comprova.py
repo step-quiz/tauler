@@ -5,11 +5,10 @@ from genera import load
 
 bad = 0
 for r in load()["repos"]:
-    if not r["web"]:
-        continue
-    try:
-        urllib.request.urlopen(urllib.request.Request(r["web"], headers={"User-Agent": "Mozilla/5.0"}), timeout=15)
-    except Exception as e:
-        bad += 1
-        print(f"{r['nom']:20} {r['web']}  {e}")
+    for url in filter(None, (r["web"], r.get("alt"))):
+        try:
+            urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=15)
+        except Exception as e:
+            bad += 1
+            print(f"{r['nom']:20} {url}  {e}")
 print(f"{bad} webs sense resposta")

@@ -19,7 +19,7 @@ input{flex:1 1 200px}
 .repo b{font-size:1.05rem}
 .repo p{margin:4px 0 10px;font-size:.9rem;color:#444}
 .priv{font-size:.75rem;border:1px solid #999;border-radius:9px;padding:0 6px;margin-left:6px}
-a{display:inline-block;padding:6px 12px;margin-right:6px;border:1px solid #888;border-radius:6px;color:#111;text-decoration:none;font-size:.9rem}
+a{display:inline-block;padding:6px 12px;margin:0 6px 6px 0;border:1px solid #888;border-radius:6px;color:#111;text-decoration:none;font-size:.9rem}
 a:hover,a:focus-visible{background:#e6e6e6;border-color:#000}
 </style>
 </head>
@@ -55,6 +55,7 @@ function pinta() {
       if (r.privat) d.append(el("span", "privat", "priv"));
       d.append(p);
       if (r.web) d.append(enllac("Web", r.web));
+      if (r.alt) d.append(enllac("github.io", r.alt));
       d.append(enllac("Codi", r.codi));
       box.append(d);
     }

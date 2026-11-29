@@ -16,6 +16,7 @@ All UI text is Catalan. Markdown documents addressed to an AI are written in Eng
 ## Schema of `repos.json`
 - `repos[]`: `nom`, `cat` (key of `categories`, also used as GitHub topic: lowercase, digits, hyphens),
   `desc`, `privat`; optional `web` (default `https://<nom>.step-quiz.net/`, `""` = no web);
+  optional `alt` (second link, GitHub Pages `https://step-quiz.github.io/<nom>/`; button "github.io");
   optional `portal` {`seccio`, `ordre`, `titol`, `icona`} = card on the public portal `ins`.
 - `portal_extres[]`: portal cards that are not repos (`url`, `etiqueta` required).
 - `portal_seccions[]`: `id`, `classe` (CSS class in `ins`), `titol`.
