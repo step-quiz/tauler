@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="description" content="Step Quiz: recursos per a l'alumnat, material per al professorat i proves externes de matemàtiques. David Arso Civil.">
+  <meta name="author" content="David Arso Civil" />
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://step-quiz.net/">
+
+  <meta property="og:title" content="Step Quiz — Recursos">
+  <meta property="og:description" content="Panell de recursos educatius per a l'alumnat, el professorat i proves externes.">
+  <meta property="og:url" content="https://step-quiz.net/">
+  <meta property="og:image" content="https://step-quiz.net/icon.png">
+  <meta property="og:type" content="website">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Step Quiz",
+    "url": "https://step-quiz.net",
+    "author": { "@type": "Person", "name": "David Arso Civil" },
+    "description": "Recursos educatius per a l'alumnat, el professorat i proves externes de matemàtiques."
+  }
+  </script>
+
+  <title>Step Quiz — Recursos per a l'alumnat i el professorat | David Arso Civil</title>
+
+  <style>
+    /* ── Tokens ── */
+    :root {
+      --alum:      #55702e;
+      --alum-soft: #eef2e3;
+      --alum-ring: rgba(85,112,46,0.28);
+
+      --prof:      #7c8f3c;
+      --prof-soft: #f2f5e6;
+      --prof-ring: rgba(124,143,60,0.28);
+
+      --prov:      #9aa35a;
+      --prov-soft: #f5f6ea;
+      --prov-ring: rgba(154,163,90,0.30);
+
+      --form:      #4c7a8f;
+      --form-soft: #e7f0f3;
+      --form-ring: rgba(76,122,143,0.30);
+
+      --text-1: #1c2114;
+      --text-2: #545e42;
+      --text-3: #97a082;
+
+      --surface:  #ffffff;
+      --bg-base:  #f4f6ee;
+      --border:   rgba(30,40,10,0.08);
+
+      --sh-card:  0 1px 2px rgba(40,50,10,0.05), 0 6px 18px rgba(40,50,10,0.07);
+      --sh-lift:  0 14px 20px rgba(40,50,10,0.10), 0 30px 60px rgba(40,50,10,0.20);
+      --r-card:   18px;
+      --r-btn:    100px;
+
+      /* Every card across the whole page shares this exact width.
+         Change this single value to resize every card at once. */
+      --card-w: 258px;
+      --card-gap: 14px;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { height: 100%; scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh; min-height: 100dvh;
+      background: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 70% 45% at 18% 0%,  rgba(124,143,60,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 55% 40% at 85% 100%, rgba(85,112,46,0.10) 0%, transparent 70%);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+      color: var(--text-1);
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      padding: 62px 20px 66px;
+      overflow-x: hidden;
+    }
+
+    /* ── Animations ── */
+    @keyframes chip-drop {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes card-in {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Page layout ──
+       Four category columns, each sized to fit its own card content
+       (auto), not stretched to fill (no 1fr). Columns can differ in
+       width from each other; cards inside never do. Columns wrap onto
+       new lines on narrow viewports because of flex-wrap below. */
+    .page-layout {
+      width: 100%; max-width: 1260px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 34px;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .category {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Section head ── */
+    .section-head {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 13px;
+    }
+    .cat-pill {
+      display: inline-flex; align-items: center;
+      padding: 6px 16px;
+      border-radius: var(--r-btn);
+      font-size: 11px; font-weight: 800;
+      letter-spacing: 0.7px; text-transform: uppercase;
+      white-space: nowrap; flex-shrink: 0;
+      color: #fff;
+    }
+    .cat-pill.alum { background: var(--alum); }
+    .cat-pill.prof { background: var(--prof); }
+    .cat-pill.prov { background: var(--prov); }
+    .cat-pill.form { background: var(--form); }
+
+    .cat-rule { flex: 1; height: 1px; background: linear-gradient(to right, rgba(30,40,10,0.12), transparent); }
+
+    /* ── Card grid ──
+       Fixed track width (--card-w) repeated as many times as the
+       column needs. Never `1fr`: a lone card in a column simply sits
+       at --card-w instead of stretching to fill the column. */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, var(--card-w));
+      gap: var(--card-gap);
+    }
+
+    /* ── Card ── */
+    .app-card {
+      width: var(--card-w);
+      background: var(--surface);
+      border-radius: var(--r-card);
+      box-shadow: var(--sh-card);
+      padding: 15px 15px 13px;
+      display: flex; flex-direction: column; gap: 11px;
+      justify-content: space-between;
+      position: relative; overflow: hidden;
+      border-top: 3px solid transparent;
+      opacity: 0;
+      animation: card-in 0.36s ease-out forwards;
+      transition: transform 0.32s cubic-bezier(0.34,1.61,0.64,1), box-shadow 0.32s cubic-bezier(0.22,1,0.36,1);
+      cursor: default;
+      will-change: transform;
+    }
+    .app-card::before {
+      content: '';
+      position: absolute; inset: 0; border-radius: inherit;
+      background: linear-gradient(160deg, rgba(255,255,255,0.55) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .app-card.alum { border-top-color: var(--alum); }
+    .app-card.prof { border-top-color: var(--prof); }
+    .app-card.prov { border-top-color: var(--prov); }
+    .app-card.form { border-top-color: var(--form); }
+
+    /* Exaggerated hover: bigger lift, slight scale-up and a tiny
+       counter-rotation so it feels tactile rather than just "moved". */
+    .app-card:hover {
+      transform: translateY(-11px) scale(1.045) rotate(-0.6deg);
+      z-index: 5;
+    }
+    .app-card.alum:hover { box-shadow: var(--sh-lift), 0 0 0 3px var(--alum-ring); }
+    .app-card.prof:hover { box-shadow: var(--sh-lift), 0 0 0 3px var(--prof-ring); }
+    .app-card.prov:hover { box-shadow: var(--sh-lift), 0 0 0 3px var(--prov-ring); }
+    .app-card.form:hover { box-shadow: var(--sh-lift), 0 0 0 3px var(--form-ring); }
+
+    .app-card:active {
+      transform: translateY(-6px) scale(1.015) rotate(0deg);
+      transition: transform 0.12s ease;
+    }
+
+    .d1 { animation-delay: 0.55s; } .d2 { animation-delay: 0.63s; }
+    .d3 { animation-delay: 0.71s; } .d4 { animation-delay: 0.79s; }
+    .d5 { animation-delay: 0.87s; } .d6 { animation-delay: 0.95s; }
+    .d7 { animation-delay: 1.03s; } .d8 { animation-delay: 1.11s; }
+    .d9 { animation-delay: 1.19s; } .d10 { animation-delay: 1.27s; }
+    .d11 { animation-delay: 1.35s; } .d12 { animation-delay: 1.43s; }
+    .d13 { animation-delay: 1.51s; }
+
+    /* ── Card header ── */
+    .card-head { display: flex; align-items: center; gap: 10px; }
+    .card-icon {
+      width: 36px; height: 36px; object-fit: contain; border-radius: 9px; flex-shrink: 0;
+      transition: transform 0.32s cubic-bezier(0.34,1.61,0.64,1);
+    }
+    .card-emoji-box {
+      width: 36px; height: 36px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 19px; flex-shrink: 0;
+      transition: transform 0.32s cubic-bezier(0.34,1.61,0.64,1);
+    }
+    .card-emoji-box.alum { background: var(--alum-soft); }
+    .card-emoji-box.prof { background: var(--prof-soft); }
+    .card-emoji-box.prov { background: var(--prov-soft); }
+    .card-emoji-box.form { background: var(--form-soft); }
+
+    /* Icon gets its own little flourish on hover, on top of the
+       card-level lift, to make the interaction feel more alive. */
+    .app-card:hover .card-icon,
+    .app-card:hover .card-emoji-box { transform: scale(1.14) rotate(6deg); }
+
+    .card-title { font-size: 12.5px; font-weight: 700; color: var(--text-1); line-height: 1.3; }
+
+    /* ── Card footer ── */
+    .card-foot { display: flex; align-items: center; gap: 8px; }
+    .card-url {
+      flex: 1; min-width: 0;
+      font-family: 'SF Mono','Fira Code','Cascadia Code',monospace;
+      font-size: 9.5px; color: var(--text-3);
+      background: var(--bg-base); border: 1px solid var(--border);
+      border-radius: 7px; padding: 4px 8px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .open-btn {
+      flex-shrink: 0; min-height: 32px; padding: 0 13px;
+      border-radius: var(--r-btn); font-size: 11.5px; font-weight: 700;
+      color: #fff; border: none; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 5px;
+      transition: filter 0.18s ease, transform 0.28s cubic-bezier(0.34,1.61,0.64,1), box-shadow 0.28s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .open-btn.alum { background: var(--alum); }
+    .open-btn.prof { background: var(--prof); }
+    .open-btn.prov { background: var(--prov); }
+    .open-btn.form { background: var(--form); }
+
+    /* Button reacts further when its *own* card is hovered, and even
+       more when the button itself is directly hovered. */
+    .app-card:hover .open-btn { transform: scale(1.08); }
+    .open-btn:hover  { filter: brightness(1.15); transform: scale(1.16) !important; box-shadow: 0 6px 14px rgba(0,0,0,0.22); }
+    .open-btn:active { transform: scale(0.94) !important; filter: brightness(0.92); }
+
+    .arrow-icon { width: 11px; height: 11px; stroke: #fff; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; transition: transform 0.22s cubic-bezier(0.34,1.61,0.64,1); }
+    .open-btn:hover .arrow-icon { transform: translate(2px,-2px) scale(1.1); }
+
+    /* ── Footer ── */
+    footer {
+      position: fixed; bottom: 0; left: 0; width: 100%;
+      background: rgba(244,246,238,0.88);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 9px 16px;
+      padding-bottom: max(9px, env(safe-area-inset-bottom));
+      z-index: 100;
+      display: flex; align-items: center; justify-content: center;
+      gap: 14px; flex-wrap: wrap; text-align: center;
+    }
+    footer span { font-size: 0.78em; color: var(--text-2); }
+    footer a { color: var(--text-2); text-decoration: underline; }
+
+    /* ── Responsive ──
+       Columns already wrap naturally via flex-wrap on .page-layout,
+       and cards keep their fixed width down to very small screens,
+       where --card-w itself shrinks so a single column still fits. */
+    @media (max-width: 900px) {
+      .page-layout { justify-content: center; gap: 30px; }
+    }
+    @media (max-width: 640px) {
+      body { padding: 68px 16px 74px; }
+      :root { --card-w: min(340px, calc(100vw - 32px)); }
+      .page-layout { gap: 28px; }
+      .category { width: 100%; align-items: center; }
+      .section-head { width: var(--card-w); }
+    }
+    @media (max-width: 380px) {
+      .card-url { font-size: 9px; }
+      .open-btn { padding: 0 11px; font-size: 10.5px; min-height: 30px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; }
+      .app-card, .open-btn, .card-icon, .card-emoji-box, .arrow-icon { transition: none !important; }
+    }
+    @media (hover: none) {
+      .app-card:hover { transform: none; box-shadow: var(--sh-card); }
+      .app-card:hover .card-icon, .app-card:hover .card-emoji-box { transform: none; }
+      .app-card:hover .open-btn { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Category columns (flex-wrap, one column per category, all cards share --card-w) ── -->
+  <div class="page-layout">
+    <div class="category">
+      <div class="section-head">
+        <span class="cat-pill alum">Alumnat</span>
+        <div class="cat-rule"></div>
+      </div>
+      <div class="card-grid">
+        <div class="app-card alum d1">
+          <div class="card-head">
+            <img src="icon.png" alt="" class="card-icon" onerror="this.style.display='none'">
+            <h2 class="card-title">Step Quiz</h2>
+          </div>
+          <div class="card-foot">
+            <div class="card-url">step-quiz.net</div>
+            <a class="open-btn alum" href="https://step-quiz.net/" target="_blank" rel="noopener">
+              Obre <svg class="arrow-icon" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="app-card alum d2">
+          <div class="card-head">
+            <img src="icon-green.png" alt="" class="card-icon" onerror="this.style.display='none'">
+            <h2 class="card-title">Step Quiz (adaptat)</h2>
+          </div>
+          <div class="card-foot">
+            <div class="card-url">a.step-quiz.net</div>
+            <a class="open-btn alum" href="https://a.step-quiz.net/" target="_blank" rel="noopener">
+              Obre <svg class="arrow-icon" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="app-card alum d3">
+          <div class="card-head">
+            <div class="card-emoji-box alum">🦉</div>
+            <h2 class="card-title">Repàs de l&#x27;ESO</h2>
+          </div>
+          <div class="card-foot">
+            <div class="card-url">repas.step-quiz.net</div>
+            <a class="open-btn alum" href="https://repas.step-quiz.net/" target="_blank" rel="noopener">
+              Obre <svg class="arrow-icon" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="app-card alum d4">
+          <div class="card-head">
+            <div class="card-emoji-box alum">🧭</div>
+            <h2 class="card-title">Geometria sintètica</h2>
+          </div>
+          <div class="card-foot">
+            <div class="card-url">geom.step-quiz.net</div>
+            <a class="open-btn alum" href="https://geom.step-quiz.net/" target="_blank" rel="noopener">
+              Obre <svg class="arrow-icon" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="category">
+      <div class="section-head">
+        <span class="cat-pill prof">Professorat</span>
+        <div class="cat-rule"></div>
+      </div>
+      <div class="card-grid">
+        <div class="app-card prof d5">
+          <div class="card-head">
+            <div class="card-emoji-box prof">🗂️</div>
+            <h2 class="card-title">Banc de recursos didàctics</h2>
+          </div>
+          <div class="card-foot">
+            <div class="card-url">m.step-quiz.net</div>
+            <a class="open-btn prof" href="https://m.step-quiz.net/" target="_blank" rel="noopener">
+              Obre <svg class="arrow-icon" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="app-card prof d6">
+          <div class="card-head">
+            <div class="card-emoji-box prof">📘</div>
+            <h2 class="card-title">Llibres de text (ESO)</h2>
+          </div>
+          <div class="card-foot">
+            <div class="card-url">llibre.step-quiz.net</div>
+            <a class="open-btn prof" href="https://llibre.step-quiz.net/" target="_blank" rel="noopener">
+              Obre <svg class="arrow-icon" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="app-card prof d7">
+          <div class="card-head">
+            <div class="card-emoji-box prof">📔</div>
+            <h2 class="card-title">Batxi PRO</h2>
+          </div>
+          <div class="card-foot">
+            <div class="card-url">pd.step-quiz.net</div>
+            <a class="open-btn prof" href="https://pd.step-quiz.net/" target="_blank" rel="noopener">
+              Obre <svg class="arrow-icon" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="app-card prof d8">
+          <div class="card-head">
+            <img src="icon-karel.png" alt="" class="card-icon" onerror="this.style.display='none'">
+            <h2 class="card-title">Programació informàtica</h2>
+          </div>
+          <div class="card-foot">
+            <div class="card-url">karelcat.step-quiz.net</div>
+            <a class="open-btn prof" href="https://karelcat.step-quiz.net/" target="_blank" rel="noopener">
+              Obre <svg class="arrow-icon" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="category">
+      <div class="section-head">
+        <span class="cat-pill prov">Proves externes</span>
+        <div class="cat-rule"></div>
+      </div>
+      <div class="card-grid">
+        <div class="app-card prov d9">
+          <div class="card-head">
+            <div class="card-emoji-box prov">🦘</div>
+            <h2 class="card-title">Prova Cangur</h2>
+          </div>
+          <div class="card-foot">
+            <div class="card-url">cangurcat.step-quiz.net</div>
+            <a class="open-btn prov" href="https://cangurcat.step-quiz.net/" target="_blank" rel="noopener">
+              Obre <svg class="arrow-icon" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="app-card prov d10">
+          <div class="card-head">
+            <img src="icon_cb.png" alt="" class="card-icon" onerror="this.style.display='none'">
+            <h2 class="card-title">Competència matemàtica</h2>
+          </div>
+          <div class="card-foot">
+            <div class="card-url">cb.step-quiz.net</div>
+            <a class="open-btn prov" href="https://cb.step-quiz.net/" target="_blank" rel="noopener">
+              Obre <svg class="arrow-icon" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="app-card prov d11">
+          <div class="card-head">
+            <div class="card-emoji-box prov">🎓</div>
+            <h2 class="card-title">PAU — Prova Accés a la Universitat</h2>
+          </div>
+          <div class="card-foot">
+            <div class="card-url">pau.step-quiz.net</div>
+            <a class="open-btn prov" href="https://pau.step-quiz.net/" target="_blank" rel="noopener">
+              Obre <svg class="arrow-icon" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="category">
+      <div class="section-head">
+        <span class="cat-pill form">Enllaços a Google Form</span>
+        <div class="cat-rule"></div>
+      </div>
+      <div class="card-grid">
+        <div class="app-card form d12">
+          <div class="card-head">
+            <div class="card-emoji-box form">📸</div>
+            <h2 class="card-title">Enviar una fotografia</h2>
+          </div>
+          <div class="card-foot">
+            <div class="card-url">docs.google.com/forms/…</div>
+            <a class="open-btn form" href="https://docs.google.com/forms/d/e/1FAIpQLScNWvLQ2RlF1I31Izm9bSWkcpeDBZHHT8YbUEuP4iGNPBwAVQ/viewform?usp=publish-editor" target="_blank" rel="noopener">
+              Obre <svg class="arrow-icon" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="app-card form d12">
+          <div class="card-head">
+            <div class="card-emoji-box form">📝</div>
+            <h2 class="card-title">Enviar un codi d&#x27;activitat step-quiz</h2>
+          </div>
+          <div class="card-foot">
+            <div class="card-url">docs.google.com/forms/…</div>
+            <a class="open-btn form" href="https://docs.google.com/forms/d/e/1FAIpQLSfGul0XzwH_SiJ8Vr8kOe_J5pHNFCohSk1tW1dpz8GZuB7f_Q/viewform?usp=header" target="_blank" rel="noopener">
+              Obre <svg class="arrow-icon" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /.page-layout -->
+
+  <!-- Footer -->
+  <footer>
+    <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" style="flex-shrink:0;">
+      <img alt="Llicència CC BY-NC-SA" style="border-width:0;height:28px;"
+           src="https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png"
+           onerror="this.style.display='none'" />
+    </a>
+    <span>
+      © 2026 <strong>David Arso Civil</strong> · Departament de Matemàtiques, INS Miquel Tarradell.
+      Contingut: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca">CC BY-NC-SA 4.0</a>
+      · Codi: <a href="https://opensource.org/license/mit">MIT</a>.
+    </span>
+  </footer>
+
+</body>
+</html>
