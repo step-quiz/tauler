@@ -1,6 +1,6 @@
 # tauler
 
-Private index of all `step-quiz` repositories. Single source of truth: `repos.json`.
+Public index of all `step-quiz` repositories. Single source of truth: `repos.json`.
 
 | Path | Role |
 |---|---|
@@ -20,5 +20,5 @@ bash topics.sh            # dry run
 bash topics.sh --aplica   # apply
 ```
 
-Deployment: Cloudflare Pages, no build command, output directory `public`. The dashboard lists private
-repos: protect both the custom domain and the `*.pages.dev` hostname with Cloudflare Access.
+Deployment: Cloudflare Pages, no build command, output directory `public`. The dashboard is public by owner's decision, including
+names and descriptions of private repos. No access protection.

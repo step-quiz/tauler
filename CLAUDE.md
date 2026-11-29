@@ -7,7 +7,8 @@ All UI text is Catalan. Markdown documents addressed to an AI are written in Eng
 ## Invariants
 - `repos.json` is the only hand-edited data. Never hand-edit `public/index.html`, `topics.sh` or `sortida/`.
 - After editing `repos.json` or `plantilla.html`: run `python3 genera.py` and commit the outputs.
-- This repo is private. Never copy private repo names or descriptions into a public repo.
+- Owner's decision (2026-11-29): the dashboard is public and lists all repos, private ones included
+  (names, descriptions, links). Never add private code, secrets or pupil data.
 - Python stdlib only; static HTML/CSS/JS; no build step on the host.
 - Commit messages must not contain `[skip ci]`, `[ci skip]` or `[cf-pages-skip]` (Cloudflare Pages would not publish).
 - ZIP deliveries: archive root = repo root.
